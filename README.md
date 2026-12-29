@@ -286,7 +286,7 @@ The `paint` prop accepts the same `PathPaint` as `react-native-mapsforge-vtm` pa
 
 ## Example app
 
-The example consumes the published `react-native-mapsforge-vtm@^0.9.0` and this extension via
+The example consumes the published `react-native-mapsforge-vtm@^0.11.0` and this extension via
 the workspace (`workspace:*`). No yalc setup is required for a normal build:
 
 ```sh
