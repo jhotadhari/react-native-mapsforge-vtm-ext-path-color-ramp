@@ -53,6 +53,9 @@ public class ColorRampVectorLayer extends com.jhotadhari.reactnative.mapsforge.v
     /** Maps each LineDrawable to its per-segment normalized values (0–1). */
     private final java.util.Map<Drawable, float[]> drawableValues = new ConcurrentHashMap<>();
 
+    /** Hash of the current color ramp, which all layers share. */
+    private static volatile int sRampStamp;
+
     // ── Constructors ──────────────────────────────────────────────────────
 
     public ColorRampVectorLayer(@NonNull Map map) {
@@ -151,6 +154,13 @@ public class ColorRampVectorLayer extends com.jhotadhari.reactnative.mapsforge.v
             org.oscim.renderer.bucket.LineBucket.Renderer.sPendingRampWidth = width;
             org.oscim.renderer.bucket.LineBucket.Renderer.sPendingRampUpload = true;
         }
+
+        int rampStamp = java.util.Arrays.hashCode(colorRampStops);
+        if (rampStamp != sRampStamp) {
+            sRampStamp = rampStamp;
+            // Lines on the 3D terrain may have been drawn with the old ramp.
+            update();
+        }
     }
 
     /**
@@ -163,6 +173,20 @@ public class ColorRampVectorLayer extends com.jhotadhari.reactnative.mapsforge.v
             GLUtils.glDeleteTextures(1, new int[]{texID});
             LineBucket.Renderer.sColorRampTexID = 0;
         }
+    }
+
+    // ── 3D terrain and globe ───────────────────────────────────────────────
+
+    /**
+     * On the ground a line is only drawn again when its stamp changes, so the
+     * colors have to be part of it.
+     */
+    @Override
+    protected int getStamp(Drawable d) {
+        int stamp = super.getStamp(d);
+        float[] values = drawableValues.get(d);
+        return values == null ? stamp
+                : 31 * (31 * stamp + java.util.Arrays.hashCode(values)) + sRampStamp;
     }
 
     // ── Rendering override ─────────────────────────────────────────────────

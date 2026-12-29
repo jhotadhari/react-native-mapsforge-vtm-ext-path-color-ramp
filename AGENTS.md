@@ -52,7 +52,7 @@ The extension extends `react-native-mapsforge-vtm` in two dimensions:
 
 vtm is LGPL-licensed. Only 2 Java classes + 2 GLSL files need modification — far less than
 maintaining a full fork. The modified classes include an LGPL attribution comment. The extension's
-`build.gradle` pins vtm v0.29.0; if vtm internals change in a future version, these 4 files need
+`build.gradle` declares the originals (`ext.shadowedClassOrigins`); the build of the app fails when the vtm of the wrapper has others. The 2 GLSL files are not checked. When vtm changes, these 4 files need
 review.
 
 ### Vertex format extension
@@ -140,7 +140,7 @@ android/
     │   └── line_aa_proj_value.glsl          # Modified projected variant
     └── java/
         ├── org/oscim/renderer/bucket/
-        │   ├── LineBucket.java              # SHADOWED from vtm v0.29.0 (LGPL) (Phase 3)
+        │   ├── LineBucket.java              # SHADOWED from the wrapper's vtm (LGPL) (Phase 3)
         │   └── RenderBuckets.java           # SHADOWED: VERTEX_CNT[LINE] = 5
         └── com/jhotadhari/reactnative/mapsforge/vtm/ext/pathcolorramp/
             ├── ColorRampVectorLayer.java     # Custom VectorLayer subclass (Phase 3)
@@ -176,8 +176,7 @@ elevation, color interpolation), and TurboModule spec.
 
 - **Peer:** `react-native-mapsforge-vtm ^0.11.0` (provides vtm, MapContainer, PathLayerManager, scene-model hooks)
 - **Runtime vtm:** vendored in the core library (upstream master after v0.31.0), JTS v1.20.0
-- **Compile-time vtm:** v0.29.0 from JitPack, `compileOnly`. Later versions have no published
-  artifacts. `LineBucket`, `RenderBuckets` and the line shaders are the same in both.
+- **Compile-time vtm:** the jars of the wrapper, `compileOnly`.
 - **Build:** react-native-builder-bob, release-kit, prettier, eslint, lefthook
 
 ## Gotchas discovered during build & device verification

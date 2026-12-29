@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **3D terrain and globe** — color-ramp lines lie on the ground, with the vtm
+  that `react-native-mapsforge-vtm` brings since 3D terrain. The shadowed
+  `RenderBuckets` follows its new symbol format.
+- The build of the app stops when the shadowed vtm classes don't fit the bundled
+  vtm (`ext.shadowedClassOrigins`).
+
+### Removed
+
+- `react-native-worklets` as a dependency. Only the example uses it.
+
 ## [0.4.0] - 2026-12-29
 
 ### Changed
