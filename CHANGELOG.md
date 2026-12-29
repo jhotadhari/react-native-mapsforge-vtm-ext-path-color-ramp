@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-29
+
+### Changed
+
+- **`react-native-mapsforge-vtm` peer dependency bumped to `^0.11.0`**
+  (breaking) — that version brings its own copy of vtm and removes the GNSS
+  props of `MapContainer`. The API of this package is unchanged.
+
 ## [0.3.0] - 2026-10-22
 
 ### Added
@@ -81,6 +89,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 First version
 
+[0.4.0]: https://github.com/jhotadhari/react-native-mapsforge-vtm-ext-path-color-ramp/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/jhotadhari/react-native-mapsforge-vtm-ext-path-color-ramp/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/jhotadhari/react-native-mapsforge-vtm-ext-path-color-ramp/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/jhotadhari/react-native-mapsforge-vtm-ext-path-color-ramp/compare/v0.1.0...v0.1.1
