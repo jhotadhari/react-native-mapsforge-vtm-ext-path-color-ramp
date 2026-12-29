@@ -98,8 +98,9 @@ dependencies {
   // react-native-mapsforge-vtm (peer dependency — provides vtm transitively)
   implementation project(':react-native-mapsforge-vtm')
 
-  // vtm — same versions as core library; compileOnly to avoid dex duplicates
-  // (provided at runtime by react-native-mapsforge-vtm)
+  // vtm — compileOnly to avoid dex duplicates: react-native-mapsforge-vtm
+  // provides it at runtime, vendored in a later version that has no published
+  // artifacts. The classes shadowed here are the same in both.
   compileOnly 'com.github.mapsforge.vtm:vtm:0.29.0'
   compileOnly 'com.github.mapsforge.vtm:vtm-android:0.29.0'
   compileOnly 'com.github.mapsforge.vtm:vtm-jts:0.29.0'

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- **`react-native-mapsforge-vtm` peer dependency bumped to `^0.11.0`**
+  (breaking) — that version brings its own copy of vtm and removes the GNSS
+  props of `MapContainer`. The API of this package is unchanged.
+
 ## [0.3.0] - 2026-10-22
 
 ### Added
