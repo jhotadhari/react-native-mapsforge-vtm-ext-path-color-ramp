@@ -174,8 +174,10 @@ elevation, color interpolation), and TurboModule spec.
 
 ## Dependencies
 
-- **Peer:** `react-native-mapsforge-vtm ^0.9.0` (provides vtm, MapContainer, PathLayerManager, scene-model hooks)
-- **Transitive via core:** vtm v0.29.0, vtm-jts v0.29.0, JTS v1.20.0
+- **Peer:** `react-native-mapsforge-vtm ^0.11.0` (provides vtm, MapContainer, PathLayerManager, scene-model hooks)
+- **Runtime vtm:** vendored in the core library (upstream master after v0.31.0), JTS v1.20.0
+- **Compile-time vtm:** v0.29.0 from JitPack, `compileOnly`. Later versions have no published
+  artifacts. `LineBucket`, `RenderBuckets` and the line shaders are the same in both.
 - **Build:** react-native-builder-bob, release-kit, prettier, eslint, lefthook
 
 ## Gotchas discovered during build & device verification

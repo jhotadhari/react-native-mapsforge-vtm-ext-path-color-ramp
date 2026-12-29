@@ -2260,20 +2260,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jhotadhari/release-kit@npm:^0.0.9":
-  version: 0.0.9
-  resolution: "@jhotadhari/release-kit@npm:0.0.9"
+"@jhotadhari/release-kit@npm:^0.1.0":
+  version: 0.1.0
+  resolution: "@jhotadhari/release-kit@npm:0.1.0"
   dependencies:
     "@octokit/rest": ^22.0.1
     commander: ^15.0.0
-    keep-a-changelog: ^3.0.5
+    keep-a-changelog: ^3.3.0
     picocolors: ^1.1.1
     semver: ^7.8.5
     simple-git: ^3.36.0
     tsx: ^4.22.4
   bin:
     release-kit: bin/release-kit.js
-  checksum: 009e697e38b8a18d13d83820519777f36683476ab0dcb8c3ef170dde4a36d097e6fd47a7d601f1b6e19c1d8c2e6e2bc629cd55e119641798d4983eb278989242
+  checksum: 57f0666d8d036296982748982d4afc75e99960fd9c9ac90445f30d0a77b32805163d8ba4b866d044dd4058502ff7b836f3c167533c88e4b89e3919c3f9381756
   languageName: node
   linkType: hard
 
@@ -6099,6 +6099,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"ini@npm:^7.0.0":
+  version: 7.0.0
+  resolution: "ini@npm:7.0.0"
+  checksum: 8205d4be6024c92e9c1736f1fbb5bc9b7a57901dffec10262261dc3d0491cbf5948a011cbdeab5969e4ca505bb0a7352708e3c206d92e71cdf14aa5235bb9737
+  languageName: node
+  linkType: hard
+
 "internal-slot@npm:^1.1.0":
   version: 1.1.0
   resolution: "internal-slot@npm:1.1.0"
@@ -7135,18 +7142,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"keep-a-changelog@npm:^3.0.5":
-  version: 3.0.5
-  resolution: "keep-a-changelog@npm:3.0.5"
-  dependencies:
-    ini: ^6.0.0
-    semver: ^7.7.4
-  bin:
-    changelog: bin.js
-  checksum: c97e43b49763d1131d8a835f9a04fbb9af93c3cf9c1564466dba4708b5230bc3025c1f6be4b25b7fad6bfd2505d33ee021977c8a287f3e021080c01c2221d4b2
-  languageName: node
-  linkType: hard
-
 "keep-a-changelog@npm:^3.1.0":
   version: 3.1.0
   resolution: "keep-a-changelog@npm:3.1.0"
@@ -7156,6 +7151,18 @@ __metadata:
   bin:
     changelog: bin.js
   checksum: ab4ae5925c620510f3084142a1cfed2a3b416dd6b2aedcffb6dca513cef781c7fd009d2fe2b90e731783ff49faf4486059217f6de948a7488a08e76c1e7e48fd
+  languageName: node
+  linkType: hard
+
+"keep-a-changelog@npm:^3.3.0":
+  version: 3.4.0
+  resolution: "keep-a-changelog@npm:3.4.0"
+  dependencies:
+    ini: ^7.0.0
+    semver: ^7.8.6
+  bin:
+    changelog: ./build/bin.js
+  checksum: 00ffcef4800de1f5b361f42ffd6b9d85e6c0daff25013ad616da1e575924de446adb75984a6951bae7a7b8f3591a9e618439c5ef48b0af1f85a6eb9ad12b51fc
   languageName: node
   linkType: hard
 
@@ -8515,7 +8522,7 @@ __metadata:
     react: 19.2.7
     react-native: 0.86.0
     react-native-builder-bob: ^0.43.0
-    react-native-mapsforge-vtm: ^0.9.0
+    react-native-mapsforge-vtm: ^0.11.0
     react-native-mapsforge-vtm-ext-path-color-ramp: "workspace:*"
     react-native-reanimated: ">=3.0.0"
     react-native-worklets: ^0.10.1
@@ -8530,7 +8537,7 @@ __metadata:
     "@eslint/eslintrc": ^3.3.5
     "@eslint/js": ^9.22.0
     "@evilmartians/lefthook": ^2.1.9
-    "@jhotadhari/release-kit": ^0.0.9
+    "@jhotadhari/release-kit": ^0.1.0
     "@react-native/eslint-config": ^0.86.0
     "@types/geojson": ^7946.0.16
     "@types/jest": ^29.5.5
@@ -8548,20 +8555,20 @@ __metadata:
     react: 19.2.7
     react-native: 0.86.0
     react-native-builder-bob: ^0.43.0
-    react-native-mapsforge-vtm: ^0.9.0
+    react-native-mapsforge-vtm: ^0.11.0
     react-native-worklets: ^0.10.1
     react-test-renderer: ^19.2.7
     typescript: ^6.0.3
   peerDependencies:
     react: "*"
     react-native: ">=0.80.0"
-    react-native-mapsforge-vtm: ^0.9.0
+    react-native-mapsforge-vtm: ^0.11.0
   languageName: unknown
   linkType: soft
 
-"react-native-mapsforge-vtm@npm:^0.9.0":
-  version: 0.9.0
-  resolution: "react-native-mapsforge-vtm@npm:0.9.0"
+"react-native-mapsforge-vtm@npm:^0.11.0":
+  version: 0.11.0
+  resolution: "react-native-mapsforge-vtm@npm:0.11.0"
   dependencies:
     lodash-es: ^4.17.21
   peerDependencies:
@@ -8574,7 +8581,7 @@ __metadata:
       optional: true
     react-native-worklets:
       optional: true
-  checksum: 000bb174c3c0ef5a7bcee1ab842c2fc7d1183e96eaa0b3646ca88cd39aeda7fb9a2a08202ee58c0c8a96478b869f09600c0a4daa15653e531fae244ac92764c7
+  checksum: 0482909e9baedd6f33f336583d87ec5250db23f8f244ec381a11b6087fe94bdc056e0b6c51ef4a3dc26098af30eb9674ef761ddd5557940571e4ce872b7de7cd
   languageName: node
   linkType: hard
 
@@ -8990,6 +8997,15 @@ __metadata:
   bin:
     semver: bin/semver.js
   checksum: 0c580f17e88e2b45806dc5cf3d824f719c946999d3554bf30307c2b68b3300ab3c8bfcd84d8f489b93b4cbb5362f5fc8de4d2858954f18d834253c4450fc9f6b
+  languageName: node
+  linkType: hard
+
+"semver@npm:^7.8.6":
+  version: 7.8.6
+  resolution: "semver@npm:7.8.6"
+  bin:
+    semver: bin/semver.js
+  checksum: de2584488f915435406d8e4bafda2c2b80ad42493f5ca355f30867264e3a81dc501bd59a173f304f8f40d6fb9be48b95c2de483b945a4ef3544806e28955f03b
   languageName: node
   linkType: hard
 
