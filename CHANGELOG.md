@@ -15,6 +15,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - The build of the app stops when the shadowed vtm classes don't fit the bundled
   vtm (`ext.shadowedClassOrigins`).
 
+### Fixed
+
+- `GL_INVALID_OPERATION` in every frame with a line: uniforms were set before a
+  shader was in use.
+
 ### Removed
 
 - `react-native-worklets` as a dependency. Only the example uses it.

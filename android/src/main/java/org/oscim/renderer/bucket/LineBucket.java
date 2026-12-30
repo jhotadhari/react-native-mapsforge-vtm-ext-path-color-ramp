@@ -820,16 +820,11 @@ public class LineBucket extends RenderBucket {
              * used with orthographic projection, (shader mode == 1) */
             double pixel = (mode == SHADER_PROJ) ? 0.0001 : 1.5 / scale;
 
-            gl.uniform1f(uLineFade, (float) pixel);
-
+            // Set as uniforms below, once a shader is in use.
             int capMode = 0;
-            gl.uniform1i(uLineMode, capMode);
-
             boolean blur = false;
             double width;
-
             float heightOffset = 0;
-            gl.uniform1f(uLineHeight, heightOffset);
 
             for (; b != null && b.type == RenderBucket.LINE; b = b.next) {
                 LineBucket lb = (LineBucket) b;
@@ -854,6 +849,12 @@ public class LineBucket extends RenderBucket {
                     uLineColor = s.uColor;
                     uLineWidth = s.uWidth;
                     uLineHeight = s.uHeight;
+
+                    // Each shader has its own uniforms.
+                    blur = false;
+                    gl.uniform1f(uLineFade, (float) pixel);
+                    gl.uniform1i(uLineMode, capMode);
+                    gl.uniform1f(uLineHeight, (float) (heightOffset / MercatorProjection.groundResolution(v.pos)));
 
                     // a_pos: 4 shorts = 8 bytes, stride = 10 bytes, offset = 0
                     gl.vertexAttribPointer(s.aPos, 4, GL.SHORT, false, 10,
