@@ -56,10 +56,15 @@ public class ColorRampVectorLayer extends com.jhotadhari.reactnative.mapsforge.v
     /** Hash of the current color ramp, which all layers share. */
     private static volatile int sRampStamp;
 
+    /** All layers that exist: they have to be drawn again when the ramp changes. */
+    private static final java.util.Set<ColorRampVectorLayer> sLayers = java.util.Collections
+            .synchronizedSet(java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>()));
+
     // ── Constructors ──────────────────────────────────────────────────────
 
     public ColorRampVectorLayer(@NonNull Map map) {
         super(map);
+        sLayers.add(this);
     }
 
     public ColorRampVectorLayer(@NonNull Map map, @NonNull String uuid,
@@ -67,6 +72,7 @@ public class ColorRampVectorLayer extends com.jhotadhari.reactnative.mapsforge.v
                                 @Nullable GestureListener gestureListener,
                                 float gestureScreenDistance) {
         super(map, uuid, supportsGestures, gestureListener, gestureScreenDistance);
+        sLayers.add(this);
     }
 
     // ── Public API ────────────────────────────────────────────────────────
@@ -159,7 +165,13 @@ public class ColorRampVectorLayer extends com.jhotadhari.reactnative.mapsforge.v
         if (rampStamp != sRampStamp) {
             sRampStamp = rampStamp;
             // Lines on the 3D terrain may have been drawn with the old ramp.
-            update();
+            java.util.List<ColorRampVectorLayer> layers;
+            synchronized (sLayers) {
+                layers = new java.util.ArrayList<>(sLayers);
+            }
+            for (ColorRampVectorLayer layer : layers) {
+                layer.update();
+            }
         }
     }
 

@@ -696,6 +696,13 @@ public class LineBucket extends RenderBucket {
 
         static boolean init() {
 
+            // ── Called for each new GL context: upload the ramp again ──
+            // The old ID may already belong to another texture there.
+            synchronized (sPendingLock) {
+                sColorRampTexID = 0;
+                sPendingRampUpload = sPendingRampBuffer != null;
+            }
+
             // ── Load original shaders (still needed for non-color-ramp lines) ──
             originalShaders[0] = new Shader("line_aa_proj");
             originalShaders[1] = new Shader("line_aa");
@@ -746,7 +753,8 @@ public class LineBucket extends RenderBucket {
         }
 
         // Pending color-ramp texture data (set by ColorRampVectorLayer from
-        // bridge thread, uploaded here on the GL thread).
+        // bridge thread, uploaded here on the GL thread). The buffer is kept for
+        // the next GL context.
         public static volatile java.nio.ByteBuffer sPendingRampBuffer;
         public static volatile int sPendingRampWidth;
         public static volatile boolean sPendingRampUpload;
@@ -769,7 +777,6 @@ public class LineBucket extends RenderBucket {
                     } else {
                         buffer = sPendingRampBuffer;
                         width = sPendingRampWidth;
-                        sPendingRampBuffer = null;
                         sPendingRampUpload = false;
                     }
                 }
