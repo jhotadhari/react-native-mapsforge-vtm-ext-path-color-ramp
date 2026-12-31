@@ -43,7 +43,7 @@ The extension extends `react-native-mapsforge-vtm` in two dimensions:
    by placing modified copies in `android/src/main/java/org/oscim/renderer/bucket/`. The Android
    Gradle classpath resolution causes these compiled classes to take precedence over the same
    classes in the vtm JAR. Two custom GLSL shaders (`line_aa_value.glsl`, `line_aa_proj_value.glsl`)
-   are placed in `android/src/main/assets/shaders/` and similarly shadow the JAR-embedded originals.
+   are placed in `android/src/main/assets/shaders/`, next to the originals in the JAR (other names).
 
 2. **JS/React layer:** A TurboModule (`LayerPathColorRamp`) with a React component
    (`LayerPathColorRamp`) following the same pattern as the core library's `LayerPath`.
@@ -52,8 +52,9 @@ The extension extends `react-native-mapsforge-vtm` in two dimensions:
 
 vtm is LGPL-licensed. Only 2 Java classes + 2 GLSL files need modification — far less than
 maintaining a full fork. The modified classes include an LGPL attribution comment. The extension's
-`build.gradle` pins vtm v0.29.0; if vtm internals change in a future version, these 4 files need
-review.
+`build.gradle` declares the originals (`ext.shadowedClassOrigins`); the build of the app fails when
+the vtm of the wrapper has others. The 2 GLSL files are not checked. When vtm changes, these 4 files
+need review.
 
 ### Vertex format extension
 
@@ -101,7 +102,11 @@ The color ramp stops (array of hex strings) are sent from JS → native on `crea
 3. The texture is bound to unit 1 and `u_colorRamp` is set to unit 1.
 4. On subsequent frames, `drawLineWithValues()` copies the static `sColorRampTexID` into
    each `LineBucket.mColorRampTexID`, and `Renderer.draw()` binds it per-bucket.
-5. Re-uploads happen when color ramp stops change (no geometry rebuild needed).
+   The renderer binds the static ID, not the copy.
+5. Re-uploads happen when color ramp stops change (no geometry rebuild needed), and in each new GL
+   context: `init()` forgets the old ID there and uploads the last pixels again.
+6. On 3D terrain lines are drawn into textures of the ground, which are kept. `getStamp()` includes the
+   values and the ramp, and a new ramp updates all layers, so that they are drawn again.
 
 ### Core library extensibility hooks
 
@@ -140,7 +145,7 @@ android/
     │   └── line_aa_proj_value.glsl          # Modified projected variant
     └── java/
         ├── org/oscim/renderer/bucket/
-        │   ├── LineBucket.java              # SHADOWED from vtm v0.29.0 (LGPL) (Phase 3)
+        │   ├── LineBucket.java              # SHADOWED from the wrapper's vtm (LGPL) (Phase 3)
         │   └── RenderBuckets.java           # SHADOWED: VERTEX_CNT[LINE] = 5
         └── com/jhotadhari/reactnative/mapsforge/vtm/ext/pathcolorramp/
             ├── ColorRampVectorLayer.java     # Custom VectorLayer subclass (Phase 3)
@@ -152,8 +157,7 @@ android/
 
 ## Implementation status
 
-The repo is scaffolded with config files, package.json, JS utilities (color ramps, slope,
-elevation, color interpolation), and TurboModule spec.
+Complete and released: native rendering, component, hook, gestures, metrics (slope, elevation).
 
 ## Key design decisions
 
@@ -175,9 +179,8 @@ elevation, color interpolation), and TurboModule spec.
 ## Dependencies
 
 - **Peer:** `react-native-mapsforge-vtm ^0.11.0` (provides vtm, MapContainer, PathLayerManager, scene-model hooks)
-- **Runtime vtm:** vendored in the core library (upstream master after v0.31.0), JTS v1.20.0
-- **Compile-time vtm:** v0.29.0 from JitPack, `compileOnly`. Later versions have no published
-  artifacts. `LineBucket`, `RenderBuckets` and the line shaders are the same in both.
+- **Runtime vtm:** vendored in the core library (our fork of vtm, with 3D terrain and globe), JTS v1.20.0
+- **Compile-time vtm:** the jars of the wrapper, `compileOnly`.
 - **Build:** react-native-builder-bob, release-kit, prettier, eslint, lefthook
 
 ## Gotchas discovered during build & device verification

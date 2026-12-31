@@ -135,8 +135,5 @@
       "javaPackageName": "com.jhotadhari.reactnative.mapsforge.vtm.ext.pathcolorramp"
     },
     "includesGeneratedCode": true
-  },
-  "dependencies": {
-    "react-native-worklets": "^0.10.1"
   }
 }

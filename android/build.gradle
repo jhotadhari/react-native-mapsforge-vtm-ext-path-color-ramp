@@ -21,6 +21,13 @@ ext.shadowedClasses = [
     'org.oscim.renderer.bucket.LineBucket',
     'org.oscim.renderer.bucket.RenderBuckets',
 ]
+// The originals they were copied from. The build of the app fails when the vtm
+// of react-native-mapsforge-vtm has others: bring its changes into the copies
+// first, then set the values that the error shows.
+ext.shadowedClassOrigins = [
+    'org.oscim.renderer.bucket.LineBucket': '646a4431d5858852d3899d654e51392a6e6cbc2276f1d84cc2f2fb82ea3da9bb',
+    'org.oscim.renderer.bucket.RenderBuckets': '581bbb69672c76c82edd65a73dfd0e064fb6714fc43ba596fb121eda6c4f40c5',
+]
 
 apply plugin: "com.android.library"
 apply plugin: "kotlin-android"
@@ -98,12 +105,11 @@ dependencies {
   // react-native-mapsforge-vtm (peer dependency — provides vtm transitively)
   implementation project(':react-native-mapsforge-vtm')
 
-  // vtm — compileOnly to avoid dex duplicates: react-native-mapsforge-vtm
-  // provides it at runtime, vendored in a later version that has no published
-  // artifacts. The classes shadowed here are the same in both.
-  compileOnly 'com.github.mapsforge.vtm:vtm:0.29.0'
-  compileOnly 'com.github.mapsforge.vtm:vtm-android:0.29.0'
-  compileOnly 'com.github.mapsforge.vtm:vtm-jts:0.29.0'
+  // vtm — the jars that react-native-mapsforge-vtm brings. compileOnly to avoid
+  // dex duplicates.
+  compileOnly fileTree(
+    dir: new File(project(':react-native-mapsforge-vtm').projectDir, 'libs'),
+    include: '**/*.jar', exclude: '**/*-natives-*.jar')
   compileOnly 'org.locationtech.jts:jts-core:1.20.0'
 }
 

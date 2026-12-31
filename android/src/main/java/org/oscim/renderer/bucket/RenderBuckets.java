@@ -16,7 +16,7 @@
  * this program. If not, see <http://www.gnu.org/licenses/>.
  *
  * -----------------------------------------------------------------------------------
- * SHADOWED from vtm v0.29.0 (mapsforge/vtm) — one constant changed.
+ * SHADOWED from the vtm that react-native-mapsforge-vtm bundles — one constant changed.
  *
  * Changes from upstream:
  *   - VERTEX_CNT[LINE] (index 0): 4 → 5.
@@ -57,7 +57,7 @@ public class RenderBuckets extends TileData {
             2, // MESH_VERTEX
             4, // EXTRUSION_VERTEX
             2, // HAIRLINE_VERTEX
-            6, // SYMBOL
+            8, // SYMBOL
             6, // BITMAP
             2, // CIRCLE
     };

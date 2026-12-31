@@ -17,7 +17,7 @@
  * this program. If not, see <http://www.gnu.org/licenses/>.
  *
  * -----------------------------------------------------------------------------------
- * SHADOWED from vtm v0.29.0 (mapsforge/vtm) — modified for per-vertex value support.
+ * SHADOWED from the vtm that react-native-mapsforge-vtm bundles — modified for per-vertex value support.
  *
  * Changes from upstream:
  *   - Vertex format extended from 4 → 5 shorts: (x, y, dx, dy, value).
@@ -696,6 +696,13 @@ public class LineBucket extends RenderBucket {
 
         static boolean init() {
 
+            // ── Called for each new GL context: upload the ramp again ──
+            // The old ID may already belong to another texture there.
+            synchronized (sPendingLock) {
+                sColorRampTexID = 0;
+                sPendingRampUpload = sPendingRampBuffer != null;
+            }
+
             // ── Load original shaders (still needed for non-color-ramp lines) ──
             originalShaders[0] = new Shader("line_aa_proj");
             originalShaders[1] = new Shader("line_aa");
@@ -746,7 +753,8 @@ public class LineBucket extends RenderBucket {
         }
 
         // Pending color-ramp texture data (set by ColorRampVectorLayer from
-        // bridge thread, uploaded here on the GL thread).
+        // bridge thread, uploaded here on the GL thread). The buffer is kept for
+        // the next GL context.
         public static volatile java.nio.ByteBuffer sPendingRampBuffer;
         public static volatile int sPendingRampWidth;
         public static volatile boolean sPendingRampUpload;
@@ -769,7 +777,6 @@ public class LineBucket extends RenderBucket {
                     } else {
                         buffer = sPendingRampBuffer;
                         width = sPendingRampWidth;
-                        sPendingRampBuffer = null;
                         sPendingRampUpload = false;
                     }
                 }
@@ -820,16 +827,11 @@ public class LineBucket extends RenderBucket {
              * used with orthographic projection, (shader mode == 1) */
             double pixel = (mode == SHADER_PROJ) ? 0.0001 : 1.5 / scale;
 
-            gl.uniform1f(uLineFade, (float) pixel);
-
+            // Set as uniforms below, once a shader is in use.
             int capMode = 0;
-            gl.uniform1i(uLineMode, capMode);
-
             boolean blur = false;
             double width;
-
             float heightOffset = 0;
-            gl.uniform1f(uLineHeight, heightOffset);
 
             for (; b != null && b.type == RenderBucket.LINE; b = b.next) {
                 LineBucket lb = (LineBucket) b;
@@ -854,6 +856,12 @@ public class LineBucket extends RenderBucket {
                     uLineColor = s.uColor;
                     uLineWidth = s.uWidth;
                     uLineHeight = s.uHeight;
+
+                    // Each shader has its own uniforms.
+                    blur = false;
+                    gl.uniform1f(uLineFade, (float) pixel);
+                    gl.uniform1i(uLineMode, capMode);
+                    gl.uniform1f(uLineHeight, (float) (heightOffset / MercatorProjection.groundResolution(v.pos)));
 
                     // a_pos: 4 shorts = 8 bytes, stride = 10 bytes, offset = 0
                     gl.vertexAttribPointer(s.aPos, 4, GL.SHORT, false, 10,

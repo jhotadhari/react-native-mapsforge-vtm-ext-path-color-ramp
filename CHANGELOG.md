@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **3D terrain and globe** — color-ramp lines lie on the ground, with the vtm
+  that `react-native-mapsforge-vtm` brings since 3D terrain. The shadowed
+  `RenderBuckets` follows its new symbol format.
+- The build of the app stops when the shadowed vtm classes don't fit the bundled
+  vtm (`ext.shadowedClassOrigins`).
+
+### Changed
+
+- **Needs the next minor version of `react-native-mapsforge-vtm` after 0.11**
+  (breaking) — the one with 3D terrain. The build fails with older ones.
+
+### Fixed
+
+- Wrong textures after the map was created again: the color ramp of the old map
+  was deleted in the new one, where its ID can belong to another texture.
+- `GL_INVALID_OPERATION` in every frame with a line: uniforms were set before a
+  shader was in use.
+
+### Removed
+
+- `react-native-worklets` as a dependency. Only the example uses it.
+
 ## [0.4.0] - 2026-12-29
 
 ### Changed
