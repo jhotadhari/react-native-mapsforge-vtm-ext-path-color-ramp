@@ -16,7 +16,7 @@
  * this program. If not, see <http://www.gnu.org/licenses/>.
  *
  * -----------------------------------------------------------------------------------
- * SHADOWED from the vtm of react-native-mapsforge-vtm 0.12.0 — one constant changed.
+ * SHADOWED from the vtm that react-native-mapsforge-vtm bundles — one constant changed.
  *
  * Changes from upstream:
  *   - VERTEX_CNT[LINE] (index 0): 4 → 5.
