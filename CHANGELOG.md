@@ -22,6 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- **Spikes on thick lines** — seen from far away, a line that turns back on
+  itself no longer grows long needles.
 - Wrong textures after the map was created again: the color ramp of the old map
   was deleted in the new one, where its ID can belong to another texture.
 - `GL_INVALID_OPERATION` in every frame with a line: uniforms were set before a
