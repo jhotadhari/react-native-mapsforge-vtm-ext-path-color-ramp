@@ -25,7 +25,7 @@ ext.shadowedClasses = [
 // of react-native-mapsforge-vtm has others: bring its changes into the copies
 // first, then set the values that the error shows.
 ext.shadowedClassOrigins = [
-    'org.oscim.renderer.bucket.LineBucket': '7a2def234ac20b8657d9b88a01541d59c9a659446736e9d23477e780baa3cd01',
+    'org.oscim.renderer.bucket.LineBucket': '569358a338c462f12262f136fc37fe955b8a41664fce1e2acabe3e8eeb6199a2',
     'org.oscim.renderer.bucket.RenderBuckets': '581bbb69672c76c82edd65a73dfd0e064fb6714fc43ba596fb121eda6c4f40c5',
 ]
 
