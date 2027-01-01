@@ -372,6 +372,9 @@ public class ColorRampPathLayerManager extends PathLayerManager {
                 drawable.setPriority(priority * 2 + offset);
             }
         }
+        // vtm sorts the drawables when it prepares them, which it doesn't do
+        // by itself while the map stands still.
+        layer.update();
         scheduleUpdate();
         return true;
     }
