@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   was deleted in the new one, where its ID can belong to another texture.
 - `GL_INVALID_OPERATION` in every frame with a line: uniforms were set before a
   shader was in use.
+- New lines could stay in the wrong order while the map stood still.
 
 ### Removed
 
